@@ -1,6 +1,6 @@
 # Template file for 'helium-browser'
 pkgname=helium-browser
-version=0.22.5.1
+version=0.22.6.1
 revision=1
 archs="x86_64 aarch64"
 create_wrksrc=yes
@@ -14,11 +14,11 @@ changelog="https://github.com/imputnet/helium-linux/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=amd64
-		checksum=26d710bde5cf910eea95a1ae90a05d6eeecf8cf48885e731339735662a3e7c29
+		checksum=712e6179719474e86b23e5d74e52d81b4bd7564500f28dd1ca24ce6f387cbebc
 		;;
 	aarch64)
 		_debarch=arm64
-		checksum=48b4820ef84d6b7be13828d5a0183e1a21d5d69aa1bec6410d05a6d20dffa902
+		checksum=2a5bf01b8f3c63adaa061b99e2a48a30052fe52e23767229185a23114985e455
 		;;
 esac
 distfiles="https://github.com/imputnet/helium-linux/releases/download/${version}/helium-bin_${version}-1_${_debarch}.deb"
