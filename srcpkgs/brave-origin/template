@@ -1,6 +1,6 @@
 # Template file for 'brave-origin'
 pkgname=brave-origin
-version=1.100.59
+version=1.100.62
 revision=1
 archs="x86_64 aarch64"
 create_wrksrc=yes
@@ -14,11 +14,11 @@ changelog="https://github.com/brave/brave-browser/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=amd64
-		checksum=ce38a50afc3449ae9c305100608c6abab1a30c85f751915187bd7c634b2b736f
+		checksum=86ceea4ef54427e3c8543ca1b0dfd759874f02e9d9af318bfac1da6c4f33303b
 		;;
 	aarch64)
 		_debarch=arm64
-		checksum=d2edf30577c6a68099a7cfa896eeb915eeaf163107f762fe25b78aed30ec3f9f
+		checksum=6c77a51735c5dea27fe072a9236f410e9ea1f00c3ccbb2a3b88f05dad6ef63d4
 		;;
 esac
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_${_debarch}.deb"
