@@ -1,6 +1,6 @@
 # Template file for 'equibop'
 pkgname=equibop
-version=3.3.4
+version=3.3.6
 revision=1
 archs="x86_64 aarch64"
 create_wrksrc=yes
@@ -15,11 +15,11 @@ changelog="https://github.com/Equicord/Equibop/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=amd64
-		checksum=19eebed0589a36cb30040d8aa0ac3905cfe66c4404db866970890d607e6d2815
+		checksum=a40213749d49846084a51755f25db546094290fb9ab9bf2f14404b9dbedfd0b9
 		;;
 	aarch64)
 		_debarch=arm64
-		checksum=1b7fd1c671363161a6b9030687e6b0b0e2f868a456acb66dd13cebca0a3524de
+		checksum=ce1677ffee7b76cdbd4289d87ab417241645b766b4a0ca0753d71a2ee8e22afe
 		;;
 esac
 distfiles="https://github.com/Equicord/Equibop/releases/download/v${version}/equibop_${version}_${_debarch}.deb"
