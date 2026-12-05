@@ -1,7 +1,7 @@
 # Template file for 'hyprtoolkit'
 pkgname=hyprtoolkit
 version=0.7.0
-revision=1
+revision=2
 build_style=cmake
 hostmakedepends="pkg-config hyprwayland-scanner"
 makedepends="abseil-cpp-devel aquamarine-devel cairo-devel hyprgraphics-devel
