@@ -1,6 +1,6 @@
 # Template file for 'ladybird'
 pkgname=ladybird
-version=2026.49.0
+version=2026.49.1
 revision=1
 _debrel=1~ubuntu24.04
 archs="x86_64 aarch64"
@@ -21,11 +21,11 @@ changelog="https://github.com/LadybirdBrowser/ladybird/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=amd64
-		_checksum=355631ce95d5bcb8b1bfb4e8eafd287413224e8ce6d74996dfb7a38f87667c08
+		_checksum=eec27c32c6c34787b19d29fc1f7b9a09325c17a4f575e646d61065546d807745
 		;;
 	aarch64)
 		_debarch=arm64
-		_checksum=e2742e9b82d1fd8de5efd17218d821e8398dddafa78a1bba27ebb1cefefd63f5
+		_checksum=b616b458d5723608d9f650f1ebb1f19177cca60d283c4c948a0ee117d3b5ff92
 		;;
 esac
 distfiles="https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${version}-${_debrel}_${_debarch}.deb
@@ -43,7 +43,7 @@ do_install() {
 	vcopy opt/ladybird opt
 
 	vmkdir usr/bin
-	ln -s /opt/ladybird/bin/Ladybird ${DESTDIR}/usr/bin/ladybird
+	ln -s /opt/ladybird/bin/ladybird ${DESTDIR}/usr/bin/ladybird
 
 	vinstall usr/share/applications/org.ladybird.Ladybird.desktop 644 usr/share/applications
 	vinstall usr/share/dbus-1/services/org.ladybird.Ladybird.service 644 usr/share/dbus-1/services
