@@ -1,0 +1,29 @@
+# Template file for 'hyprsysteminfo'
+pkgname=hyprsysteminfo
+version=0.2.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="glaze hyprtoolkit-devel hyprutils-devel libdrm-devel pciutils-devel
+ pixman-devel"
+# the copy button runs wl-copy
+depends="wl-clipboard"
+short_desc="System information utility for Hyprland"
+maintainer="zanxey <z@zanxey.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprsysteminfo"
+changelog="https://github.com/hyprwm/hyprsysteminfo/releases"
+distfiles="https://github.com/hyprwm/hyprsysteminfo/archive/refs/tags/v${version}.tar.gz"
+checksum=4f875e7e986deeda35c05090b59f11f3b5802cac8863dafcc6e8251ea37530b1
+
+post_patch() {
+	# GCC 14 has no #embed; include the logo's bytes as a list instead
+	od -An -v -tu1 resource/hyprlandlogo.svg |
+		awk '{ for (i = 1; i <= NF; i++) printf "%s,", $i }' \
+		> resource/hyprlandlogo.svg.inc
+	vsed -i src/icons/Icons.hpp -e 's|^#embed "\(.*\)"$|#include "\1.inc"|'
+}
+
+post_install() {
+	vlicense LICENSE
+}
