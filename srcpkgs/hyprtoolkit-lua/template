@@ -1,0 +1,29 @@
+# Template file for 'hyprtoolkit-lua'
+pkgname=hyprtoolkit-lua
+version=0.1.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="hyprtoolkit-devel libdrm-devel lua55-devel"
+short_desc="Lua bindings for hyprtoolkit"
+maintainer="zanxey <z@zanxey.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprtoolkit-lua"
+changelog="https://github.com/hyprwm/hyprtoolkit-lua/releases"
+distfiles="https://github.com/hyprwm/hyprtoolkit-lua/archive/refs/tags/v${version}.tar.gz"
+checksum=d675782739034449df5e76e201b74038f149752c262b3c586abd6b59c80bf3c0
+
+post_install() {
+	vlicense LICENSE
+}
+
+hyprtoolkit-lua-devel_package() {
+	# everything in hyprtoolkit-lua.pc Requires
+	depends="${sourcepkg}>=${version}_${revision} hyprtoolkit-devel lua55-devel"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+		vmove usr/lib/pkgconfig
+		vmove "usr/lib/*.so"
+	}
+}

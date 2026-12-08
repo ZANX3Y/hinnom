@@ -5,3 +5,4 @@ libhyprcursor.so.0 hyprcursor-0.1.13_3
 libhyprgraphics.so.7 hyprgraphics-0.8.0_1
 libaquamarine.so.15 aquamarine-0.16.0_1
 libhyprtoolkit.so.8 hyprtoolkit-0.8.0_1
+libhyprtoolkit-lua.so.0 hyprtoolkit-lua-0.1.0_1

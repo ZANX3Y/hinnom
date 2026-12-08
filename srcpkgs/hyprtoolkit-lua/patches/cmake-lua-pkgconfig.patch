@@ -1,0 +1,23 @@
+FindLua reads Lua 5.5's version only from CMake 4.3 on, and xbps-src builds
+with cmake-bootstrap 4.1. Find Lua through pkg-config instead, as lua5.5,
+the name hyprtoolkit-lua.pc already requires.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 4.3)
++cmake_minimum_required(VERSION 4.1)
+ 
+ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" VER_RAW)
+ string(STRIP "${VER_RAW}" HYPRTOOLKIT_LUA_VERSION)
+@@ -24,7 +24,9 @@
+ endif()
+ 
+ find_package(PkgConfig REQUIRED)
+-find_package(Lua 5.5 EXACT REQUIRED)
++pkg_check_modules(LUA REQUIRED lua5.5)
++set(LUA_INCLUDE_DIR ${LUA_INCLUDE_DIRS})
++set(LUA_LIBRARIES ${LUA_LINK_LIBRARIES})
+ pkg_check_modules(HYPRTOOLKIT REQUIRED IMPORTED_TARGET hyprtoolkit)
+ pkg_check_modules(LIBDRM REQUIRED IMPORTED_TARGET libdrm)
+ 
