@@ -1,0 +1,26 @@
+GCC 14's std::optional::value_or and std::expected::value_or can't take a
+braced initializer (their default template argument arrived with GCC 15);
+name the type.
+
+--- a/src/selection/Selection.cpp
++++ b/src/selection/Selection.cpp
+@@ -219,7 +219,7 @@
+ 
+ void CSelection::resizeTo(const Vector2D& pos, bool constrained) {
+     const auto MAX = m_bounds.extent();
+-    CBox       box = m_box.value_or({});
++    CBox       box = m_box.value_or(CBox{});
+     auto       to  = pos + m_drag.offset;
+ 
+     // an edge has no other side to be as long as
+--- a/src/ui/SettingsPopup.cpp
++++ b/src/ui/SettingsPopup.cpp
+@@ -53,7 +53,7 @@
+     if (!AVAILABLE)
+         g_logger->log(LOG_WARN, "Couldn't get the languages for OCR: {}", AVAILABLE.error());
+ 
+-    auto result = AVAILABLE.value_or({});
++    auto result = AVAILABLE.value_or(std::vector<std::string>{});
+ 
+     for (const auto& l : settings.languages()) {
+         if (!std::ranges::contains(result, l))

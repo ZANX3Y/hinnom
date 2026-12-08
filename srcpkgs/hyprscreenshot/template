@@ -1,0 +1,22 @@
+# Template file for 'hyprscreenshot'
+pkgname=hyprscreenshot
+version=0.1.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="cairo-devel hyprtoolkit-devel hyprutils-devel libdrm-devel
+ libpng-devel libxkbcommon-devel pixman-devel"
+# copying, part of the default action, runs wl-copy; notify-send (--notify)
+# and tesseract (OCR) are optional
+depends="wl-clipboard"
+short_desc="Screenshot utility for Wayland compositors"
+maintainer="zanxey <z@zanxey.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hyprscreenshot"
+changelog="https://github.com/hyprwm/hyprscreenshot/releases"
+distfiles="https://github.com/hyprwm/hyprscreenshot/archive/refs/tags/v${version}.tar.gz"
+checksum=f29cdf1f0ab87f61841500e218107a6b56a51efdc2c77e77de254d8a44ecb180
+
+post_install() {
+	vlicense LICENSE
+}
