@@ -1,0 +1,19 @@
+# Template file for 'hypriv'
+pkgname=hypriv
+version=0.1.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config"
+makedepends="exiv2-devel hyprtoolkit-devel hyprutils-devel libdrm-devel
+ libxkbcommon-devel pixman-devel"
+short_desc="Image viewer for Wayland compositors"
+maintainer="zanxey <z@zanxey.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/hyprwm/hypriv"
+changelog="https://github.com/hyprwm/hypriv/releases"
+distfiles="https://github.com/hyprwm/hypriv/archive/refs/tags/v${version}.tar.gz"
+checksum=b5fd031653905a2bf67b0b8a5829cb2eef95cad68924fc502360bc3930a13977
+
+post_install() {
+	vlicense LICENSE
+}
