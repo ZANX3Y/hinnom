@@ -1,6 +1,6 @@
 # Template file for 'ladybird'
 pkgname=ladybird
-version=2026.49.1
+version=2026.49.2
 revision=1
 _debrel=1~ubuntu24.04
 archs="x86_64 aarch64"
@@ -21,11 +21,11 @@ changelog="https://github.com/LadybirdBrowser/ladybird/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=amd64
-		_checksum=eec27c32c6c34787b19d29fc1f7b9a09325c17a4f575e646d61065546d807745
+		_checksum=894184306c1be05abd5a1d8802241c0c04f479b9c40a159b51e825f13d73e209
 		;;
 	aarch64)
 		_debarch=arm64
-		_checksum=b616b458d5723608d9f650f1ebb1f19177cca60d283c4c948a0ee117d3b5ff92
+		_checksum=93f55515a273bda3789b65d6b6c2b7ae7981ba76fbe486aed4a64f944e48693c
 		;;
 esac
 distfiles="https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${version}-${_debrel}_${_debarch}.deb
