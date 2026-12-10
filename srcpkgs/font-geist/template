@@ -1,6 +1,6 @@
 # Template file for 'font-geist'
 pkgname=font-geist
-version=1.9.2
+version=1.10.0
 revision=1
 depends="font-util"
 short_desc="Vercel's typeface family: Geist, Geist Mono, Geist Serif and Geist Pixel"
@@ -9,7 +9,7 @@ license="OFL-1.1"
 homepage="https://vercel.com/font"
 changelog="https://github.com/vercel/geist-font/releases"
 distfiles="https://github.com/vercel/geist-font/releases/download/v${version}/geist-font-v${version}.zip"
-checksum=15f066d58dcb99fb10014a49913009fdaf41e464cfb8851a44b44e593c95d3d8
+checksum=d1d0044f445342e257e83689207d38c0ebb027906b37f353d31ffb773af13232
 font_dirs="/usr/share/fonts/TTF/geist"
 provides="font:sans-serif-0_1 font:serif-0_1 font:monospace-0_1"
 
