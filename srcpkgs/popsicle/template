@@ -1,8 +1,8 @@
 # Template file for 'popsicle'
 pkgname=popsicle
-version=1.12.0.20261124
+version=1.12.0.20261214
 revision=1
-_commit=a0da0d59937068a4e10e97c0745527c4db5bb406
+_commit=6065cef0adf2a6af40142183914e916aab459d66
 build_style=cargo
 make_build_args="--workspace"
 hostmakedepends="help2man pkg-config"
@@ -15,7 +15,7 @@ maintainer="zanxey <z@zanxey.com>"
 license="MIT, GPL-2.0-only"
 homepage="https://github.com/pop-os/popsicle"
 distfiles="https://github.com/pop-os/popsicle/archive/${_commit}.tar.gz"
-checksum=aac52e907375c18b6f6d7175148159069e88d1a5e7611d3688b938d41c46447d
+checksum=9cf2752dec127c3fae540459a3f75b11675070445e18ed5883c9e180c765767e
 
 post_patch() {
 	rm rust-toolchain
