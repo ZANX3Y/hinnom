@@ -1,6 +1,6 @@
 # Template file for 'desktop-plus'
 pkgname=desktop-plus
-version=4.0.0.0
+version=4.0.2.0
 revision=1
 archs="x86_64 aarch64"
 create_wrksrc=yes
@@ -14,11 +14,11 @@ changelog="https://github.com/desktop-plus/desktop-plus/releases"
 case "$XBPS_TARGET_MACHINE" in
 	x86_64)
 		_debarch=x86_64
-		checksum=157430e8cc09f078e8fd822cd103f98bea2592d9ff5774076bce38ad151ab3d1
+		checksum=9e5250a62ec0b1432b5e49e8a6278b7b3938e9603018980e7fa04bf639a750ff
 		;;
 	aarch64)
 		_debarch=arm64
-		checksum=bd81b3a330b9ddf8d09227527af781f53177155e5de3f63b2b13e79f5ba6cb5d
+		checksum=c5923c90c9314ccaa3ac18b893036f1632d6c48ab1593cde0384d840311d314c
 		;;
 esac
 distfiles="https://github.com/desktop-plus/desktop-plus/releases/download/v${version}/DesktopPlus-v${version}-linux-${_debarch}.deb"
